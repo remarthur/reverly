@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Members area — Reverly Co.</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="members">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main">
+  <div class="wrap">
+
+    <!-- Shown until the session resolves -->
+    <div id="members-loading" class="section">
+      <p class="small">Checking your session…</p>
+    </div>
+
+    <!-- Shown when not signed in -->
+    <div id="members-gate" class="section hidden" style="max-width:520px">
+      <span class="eyebrow">Members only</span>
+      <h1 class="h2">This area needs a sign-in.</h1>
+      <p class="lead mt-16">
+        The technical library, your inquiry history and the shared file space are available to
+        signed-in members.
+      </p>
+      <div class="mt-32" style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="login.html?next=members.html">Sign in</a>
+        <a class="btn btn-ghost" href="login.html?next=members.html#create">Create an account</a>
+      </div>
+    </div>
+
+    <!-- Signed-in content -->
+    <div id="members-app" class="member-shell hidden">
+
+      <aside class="member-nav" aria-label="Members sections">
+        <h2>Members</h2>
+        <a href="#overview" data-tab="overview"></a>
+        <a href="#library" data-tab="library"></a>
+        <a href="#files" data-tab="files"></a>
+        <a href="#inquiries" data-tab="inquiries"></a>
+        <a href="#profile" data-tab="profile"></a>
+      </aside>
+
+      <div id="members-content">
+
+        <!-- ============ OVERVIEW ============ -->
+        <section data-panel="overview">
+          <div class="member-head">
+            <div>
+              <h1>Hello, <span id="ov-name">member</span>.</h1>
+              <p>Here is the current state of your account with Northwind.</p>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="contact.html">New inquiry</a>
+          </div>
+
+          <div class="stat-tiles">
+            <div class="stat-tile">
+              <span>Documents</span>
+              <strong id="ov-docs">—</strong>
+            </div>
+            <div class="stat-tile">
+              <span>Your files</span>
+              <strong id="ov-files">—</strong>
+            </div>
+            <div class="stat-tile">
+              <span>Open inquiries</span>
+              <strong id="ov-inquiries">—</strong>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Recently updated</h2>
+              <a class="link-arrow small" href="#library" data-goto="library">Full library <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="panel-body panel-body-tight" id="ov-recent"></div>
+          </div>
+        </section>
+
+        <!-- ============ LIBRARY ============ -->
+        <section data-panel="library" class="hidden">
+          <div class="member-head">
+            <div>
+              <h1>Technical library</h1>
+              <p>Manuals, datasheets and compliance documents for Northwind systems.</p>
+            </div>
+          </div>
+          <div id="library-error" class="alert alert-error" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+            <span id="library-error-text"></span>
+          </div>
+          <div id="library-list"></div>
+        </section>
+
+        <!-- ============ FILES ============ -->
+        <section data-panel="files" class="hidden">
+          <div class="member-head">
+            <div>
+              <h1>Your files</h1>
+              <p>Share drawings, photos and records with the Northwind team. Visible to you only.</p>
+            </div>
+          </div>
+
+          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload a file">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V5M7 9l5-5 5 5M4 21h16"/></svg>
+            <strong>Drop a file here, or click to browse</strong>
+            <span>PDF, Word, Excel, CSV or images — up to 10 MB</span>
+            <input type="file" id="file-input" class="sr-only" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.docx,.xlsx,.csv">
+            <div class="upload-progress" id="upload-progress"><i></i></div>
+          </div>
+          <div id="upload-error" class="alert alert-error mt-16" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+            <span id="upload-error-text"></span>
+          </div>
+
+          <div class="panel mt-24">
+            <div class="panel-head"><h2>Uploaded files</h2></div>
+            <div class="panel-body panel-body-tight" id="files-list"></div>
+          </div>
+        </section>
+
+        <!-- ============ INQUIRIES ============ -->
+        <section data-panel="inquiries" class="hidden">
+          <div class="member-head">
+            <div>
+              <h1>Your inquiries</h1>
+              <p>Everything you have raised with our engineering team.</p>
+            </div>
+            <a class="btn btn-primary btn-sm" href="contact.html">New inquiry</a>
+          </div>
+          <div class="panel">
+            <div class="panel-body panel-body-tight" id="inquiries-list"></div>
+          </div>
+        </section>
+
+        <!-- ============ PROFILE ============ -->
+        <section data-panel="profile" class="hidden">
+          <div class="member-head">
+            <div>
+              <h1>Account settings</h1>
+              <p>Your details and password.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h2>Profile</h2></div>
+            <div class="panel-body">
+              <div id="profile-alert" class="alert alert-success" role="status">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                <span id="profile-alert-text"></span>
+              </div>
+              <form class="form" id="profile-form" novalidate>
+                <div class="field">
+                  <label for="profile-email">Email</label>
+                  <input class="input" type="email" id="profile-email" disabled>
+                  <span class="hint">Contact support to change the email on your account.</span>
+                </div>
+                <div class="field">
+                  <label for="profile-name">Display name</label>
+                  <input class="input" type="text" id="profile-name" autocomplete="name">
+                </div>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="profile-company">Company</label>
+                    <input class="input" type="text" id="profile-company" autocomplete="organization">
+                  </div>
+                  <div class="field">
+                    <label for="profile-role">Role</label>
+                    <input class="input" type="text" id="profile-role" placeholder="Maintenance engineer">
+                  </div>
+                </div>
+                <div>
+                  <button class="btn btn-primary" type="submit" id="profile-save">Save changes</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel mt-24">
+            <div class="panel-head"><h2>Password</h2></div>
+            <div class="panel-body">
+              <div id="pw-alert" class="alert alert-error" role="alert">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+                <span id="pw-alert-text"></span>
+              </div>
+              <form class="form" id="pw-form" novalidate>
+                <div class="field" id="f-pw-current">
+                  <label for="pw-current">Current password</label>
+                  <input class="input" type="password" id="pw-current" autocomplete="current-password">
+                  <span class="field-error">Please enter your current password.</span>
+                </div>
+                <div class="field" id="f-pw-next">
+                  <label for="pw-next">New password</label>
+                  <input class="input" type="password" id="pw-next" autocomplete="new-password" placeholder="At least 8 characters">
+                  <span class="field-error">Use at least 8 characters.</span>
+                </div>
+                <div>
+                  <button class="btn btn-ghost" type="submit" id="pw-save">Update password</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel mt-24">
+            <div class="panel-head"><h2>Session</h2></div>
+            <div class="panel-body" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+              <p class="small">Sign out of this browser. You can sign back in at any time.</p>
+              <button class="btn btn-danger btn-sm" type="button" id="profile-signout">Sign out</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/config.js"></script>
+<script src="assets/workbuddy-cloud-sdk.js"></script>
+<script src="js/backend.js"></script>
+<script src="js/site.js"></script>
+<script>
+(function () {
+  'use strict';
+  const NW = window.NW;
+  const limits = window.APP_LIMITS;
+  const esc = NW.escapeHtml;
+
+  let session = null;
+  let resources = [];
+  let myFiles = [];
+
+  const $ = (id) => document.getElementById(id);
+
+  /* ---------------- Tabs ---------------- */
+  const TABS = [
+    { id: 'overview', label: 'Overview', icon: 'grid' },
+    { id: 'library', label: 'Technical library', icon: 'folder' },
+    { id: 'files', label: 'Your files', icon: 'upload' },
+    { id: 'inquiries', label: 'Inquiries', icon: 'inbox' },
+    { id: 'profile', label: 'Account settings', icon: 'settings' },
+  ];
+
+  document.querySelectorAll('.member-nav a').forEach((a) => {
+    const tab = TABS.find((t) => t.id === a.dataset.tab);
+    a.innerHTML = NW.icon(tab.icon) + '<span>' + tab.label + '</span>';
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      showTab(a.dataset.tab);
+    });
+  });
+
+  function showTab(id) {
+    if (!TABS.some((t) => t.id === id)) id = 'overview';
+    document.querySelectorAll('[data-panel]').forEach((p) => {
+      p.classList.toggle('hidden', p.dataset.panel !== id);
+    });
+    document.querySelectorAll('.member-nav a').forEach((a) => {
+      if (a.dataset.tab === id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    history.replaceState(null, '', '#' + id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('[data-goto]').forEach((a) => {
+    a.addEventListener('click', (e) => { e.preventDefault(); showTab(a.dataset.goto); });
+  });
+
+  /* ---------------- Formatting helpers ---------------- */
+  function fmtBytes(n) {
+    if (!n && n !== 0) return '';
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(0) + ' KB';
+    return (n / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+  function fmtDate(value) {
+    if (!value) return '';
+    const d = new Date(value);
+    if (isNaN(d)) return '';
+    return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+  }
+  function fileIcon() { return NW.icon('file'); }
+
+  function emptyState(title, body) {
+    return `<div class="empty-state">
+      ${NW.icon('inbox')}
+      <h3>${esc(title)}</h3>
+      <p>${esc(body)}</p>
+    </div>`;
+  }
+
+  /* ---------------- Overview ---------------- */
+  function renderOverview() {
+    const u = session.user;
+    $('ov-name').textContent = (u.name || (u.email || 'member').split('@')[0]);
+    $('ov-docs').textContent = resources.length || '0';
+    $('ov-files').textContent = myFiles.length || '0';
+
+    const recent = resources.slice(0, 3);
+    $('ov-recent').innerHTML = recent.length
+      ? recent.map((r) => resourceRow(r)).join('')
+      : emptyState('Nothing here yet', 'The technical library is empty.');
+
+    NW.backend.inquiries.listMine().then(({ data }) => {
+      const open = (data || []).filter((i) => i.status !== 'closed').length;
+      $('ov-inquiries').textContent = open;
+    });
+  }
+
+  /* ---------------- Library ---------------- */
+  function resourceRow(r) {
+    return `<div class="resource-row">
+      <span class="resource-icon">${fileIcon()}</span>
+      <div>
+        <h3>${esc(r.title)}</h3>
+        <div class="meta"><span>${esc(r.category || 'Document')}</span>${r.file_type ? `<span>${esc(r.file_type)}</span>` : ''}${r.file_size ? `<span>${fmtBytes(r.file_size)}</span>` : ''}${r.updated_at ? `<span>Updated ${fmtDate(r.updated_at)}</span>` : ''}</div>
+        ${r.description ? `<p class="small mt-8">${esc(r.description)}</p>` : ''}
+      </div>
+      <div class="resource-action">
+        ${r.storage_path
+          ? `<button class="btn btn-ghost btn-sm" data-download="${esc(r.storage_path)}">${NW.icon('download')} Download</button>`
+          : `<span class="tag">Request access</span>`}
+      </div>
+    </div>`;
+  }
+
+  function renderLibrary() {
+    const host = $('library-list');
+    if (!resources.length) {
+      host.innerHTML = `<div class="panel">${emptyState('No documents published', 'Your account does not have access to any documents yet. Contact your account manager.')}</div>`;
+      return;
+    }
+    host.innerHTML = `<div class="resource-list">${resources.map(resourceRow).join('')}</div>`;
+  }
+
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-download]');
+    if (!btn) return;
+    const path = btn.getAttribute('data-download');
+    const original = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = 'Preparing…';
+    const { url, error } = await NW.backend.resources.signedUrl(path, 600);
+    btn.disabled = false;
+    btn.innerHTML = original;
+    if (error || !url) {
+      NW.toast(error || 'Could not create a download link.', 'error');
+      return;
+    }
+    window.open(url, '_blank', 'noopener');
+  });
+
+  /* ---------------- Files ---------------- */
+  function renderFiles() {
+    const host = $('files-list');
+    if (!myFiles.length) {
+      host.innerHTML = emptyState('No files yet', 'Upload drawings, photos or commissioning records to share them with our engineers.');
+      return;
+    }
+    host.innerHTML = myFiles.map((f) => `
+      <div class="resource-row">
+        <span class="resource-icon">${fileIcon()}</span>
+        <div>
+          <h3>${esc(f.name)}</h3>
+          <div class="meta">${f.size ? `<span>${fmtBytes(f.size)}</span>` : ''}${f.updatedAt ? `<span>${fmtDate(f.updatedAt)}</span>` : ''}</div>
+        </div>
+        <div class="resource-action">
+          <button class="btn btn-ghost btn-sm" data-remove="${esc(f.path)}" aria-label="Delete ${esc(f.name)}">${NW.icon('trash')}</button>
+        </div>
+      </div>`).join('');
+  }
+
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-remove]');
+    if (!btn) return;
+    const path = btn.getAttribute('data-remove');
+    const file = myFiles.find((f) => f.path === path);
+    if (!window.confirm('Delete “' + (file ? file.name : path) + '”? This cannot be undone.')) return;
+    btn.disabled = true;
+    const { error } = await NW.backend.files.remove(path);
+    btn.disabled = false;
+    if (error) { NW.toast(error, 'error'); return; }
+    myFiles = myFiles.filter((f) => f.path !== path);
+    renderFiles();
+    $('ov-files').textContent = myFiles.length;
+    NW.toast('File deleted.');
+  });
+
+  async function refreshFiles() {
+    const { data, error } = await NW.backend.files.listMine(session.user.id);
+    if (error) { NW.toast(error, 'error'); return; }
+    myFiles = data || [];
+    renderFiles();
+    $('ov-files').textContent = myFiles.length;
+  }
+
+  async function uploadFiles(fileList) {
+    const errBox = $('upload-error');
+    const errText = $('upload-error-text');
+    errBox.classList.remove('is-visible');
+
+    const files = Array.from(fileList || []);
+    if (!files.length) return;
+
+    for (const file of files) {
+      if (file.size > limits.uploadBytes) {
+        errText.textContent = `“${file.name}” is ${fmtBytes(file.size)}. The limit is 10 MB.`;
+        errBox.classList.add('is-visible');
+        return;
+      }
+      if (file.type && !limits.uploadTypes.includes(file.type)) {
+        errText.textContent = `“${file.name}” is not an accepted file type. Use PDF, Word, Excel, CSV or an image.`;
+        errBox.classList.add('is-visible');
+        return;
+      }
+    }
+
+    const progress = $('upload-progress');
+    progress.classList.add('is-visible');
+
+    for (const file of files) {
+      const { error } = await NW.backend.files.upload(session.user.id, file);
+      if (error) {
+        errText.textContent = error;
+        errBox.classList.add('is-visible');
+        break;
+      }
+    }
+
+    progress.classList.remove('is-visible');
+    $('file-input').value = '';
+    await refreshFiles();
+    NW.toast(files.length > 1 ? 'Files uploaded.' : 'File uploaded.', 'success');
+  }
+
+  const dz = $('dropzone');
+  const fi = $('file-input');
+  dz.addEventListener('click', () => fi.click());
+  dz.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fi.click(); }
+  });
+  fi.addEventListener('change', () => uploadFiles(fi.files));
+  ['dragenter', 'dragover'].forEach((ev) => dz.addEventListener(ev, (e) => {
+    e.preventDefault(); dz.classList.add('is-over');
+  }));
+  ['dragleave', 'drop'].forEach((ev) => dz.addEventListener(ev, (e) => {
+    e.preventDefault(); dz.classList.remove('is-over');
+  }));
+  dz.addEventListener('drop', (e) => {
+    if (e.dataTransfer && e.dataTransfer.files) uploadFiles(e.dataTransfer.files);
+  });
+
+  /* ---------------- Inquiries ---------------- */
+  function renderInquiries(rows) {
+    const host = $('inquiries-list');
+    if (!rows.length) {
+      host.innerHTML = emptyState('No inquiries yet', 'When you send us a question through the contact form, it will appear here with its status.');
+      return;
+    }
+    const TOPICS = {
+      workcell: 'New workcell', controls: 'Controls integration', data: 'Line data',
+      support: 'Support', careers: 'Careers', other: 'General',
+    };
+    host.innerHTML = rows.map((r) => `
+      <div class="request-item">
+        <div class="request-top">
+          <h3>${esc(TOPICS[r.topic] || r.topic || 'Inquiry')}</h3>
+          <span class="badge ${r.status === 'closed' ? 'badge-done' : 'badge-new'}">${esc(r.status === 'closed' ? 'Closed' : 'Received')}</span>
+        </div>
+        <div class="request-body">${esc(r.message)}</div>
+        <div class="request-foot">Sent ${fmtDate(r.created_at)}</div>
+      </div>`).join('');
+  }
+
+  /* ---------------- Profile ---------------- */
+  async function loadProfile() {
+    const u = session.user;
+    $('profile-email').value = u.email || '';
+    const { data } = await NW.backend.auth.getProfile(u.id);
+    $('profile-name').value = (data && data.display_name) || u.name || '';
+    $('profile-company').value = (data && data.company) || '';
+    $('profile-role').value = (data && data.role) || '';
+  }
+
+  $('profile-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('profile-save');
+    const alertBox = $('profile-alert');
+    alertBox.classList.remove('is-visible');
+    btn.disabled = true;
+    btn.textContent = 'Saving…';
+
+    const patch = {
+      display_name: $('profile-name').value.trim(),
+      company: $('profile-company').value.trim(),
+      role: $('profile-role').value.trim(),
+    };
+    const { error } = await NW.backend.auth.saveProfile(session.user.id, patch);
+
+    btn.disabled = false;
+    btn.textContent = 'Save changes';
+
+    if (error) { NW.toast(error, 'error'); return; }
+    $('profile-alert-text').textContent = 'Your profile has been updated.';
+    alertBox.classList.add('is-visible');
+    $('ov-name').textContent = patch.display_name || (session.user.email || '').split('@')[0];
+    NW.toast('Profile saved.', 'success');
+  });
+
+  $('pw-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const current = $('pw-current').value;
+    const next = $('pw-next').value;
+    const alertBox = $('pw-alert');
+    alertBox.classList.remove('is-visible');
+    $('f-pw-current').classList.toggle('has-error', !current);
+    $('f-pw-next').classList.toggle('has-error', next.length < limits.minPasswordLength);
+    if (!current || next.length < limits.minPasswordLength) return;
+
+    const btn = $('pw-save');
+    btn.disabled = true;
+    btn.textContent = 'Updating…';
+    const { error } = await NW.backend.auth.changePassword({ current, next });
+    btn.disabled = false;
+    btn.textContent = 'Update password';
+
+    if (error) {
+      $('pw-alert-text').textContent = error;
+      alertBox.classList.add('is-visible');
+      return;
+    }
+    $('pw-form').reset();
+    NW.toast('Password updated.', 'success');
+  });
+
+  $('profile-signout').addEventListener('click', async () => {
+    await NW.backend.auth.signOut();
+    window.location.href = 'index.html';
+  });
+
+  /* ---------------- Boot ---------------- */
+  (async function boot() {
+    const s = await NW.getSession();
+    $('members-loading').classList.add('hidden');
+
+    if (!s) {
+      $('members-gate').classList.remove('hidden');
+      return;
+    }
+
+    session = s;
+    $('members-app').classList.remove('hidden');
+
+    const lib = await NW.backend.resources.list();
+    if (lib.error) {
+      $('library-error-text').textContent = lib.error;
+      $('library-error').classList.add('is-visible');
+    }
+    resources = lib.data || [];
+    renderLibrary();
+
+    await refreshFiles();
+    renderOverview();
+
+    const inq = await NW.backend.inquiries.listMine();
+    if (inq.error) NW.toast(inq.error, 'error');
+    renderInquiries(inq.data || []);
+
+    await loadProfile();
+
+    const hash = (window.location.hash || '').replace('#', '');
+    showTab(hash || 'overview');
+
+    NW.backend.auth.onChange((event) => {
+      if (event === 'SIGNED_OUT') window.location.href = 'login.html?next=members.html';
+    });
+  })();
+})();
+</script>
+</body>
+</html>

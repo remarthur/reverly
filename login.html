@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — Northwind Systems</title>
+<meta name="description" content="Sign in to the Northwind Systems member area for documentation, service history and project files.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="login">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main">
+  <div class="auth-shell">
+
+    <!-- ===================== FORM SIDE ===================== -->
+    <div class="auth-panel">
+      <div class="auth-card">
+
+        <div id="demo-notice"></div>
+
+        <!-- Sign in -->
+        <div id="view-signin">
+          <h1>Welcome back</h1>
+          <p>Sign in to reach your project files, documentation and support history.</p>
+
+          <div id="signin-alert" class="alert alert-error" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+            <span id="signin-alert-text"></span>
+          </div>
+
+          <form class="form" id="signin-form" novalidate>
+            <div class="field" id="f-signin-email">
+              <label for="signin-email">Email</label>
+              <input class="input" type="email" id="signin-email" autocomplete="email" placeholder="you@company.com" required>
+              <span class="field-error">Please enter a valid email address.</span>
+            </div>
+            <div class="field" id="f-signin-password">
+              <label for="signin-password">Password</label>
+              <div class="input-group">
+                <input class="input" type="password" id="signin-password" autocomplete="current-password" placeholder="Your password" required>
+                <button type="button" class="pw-toggle" data-target="signin-password" aria-label="Show password"></button>
+              </div>
+              <span class="field-error">Please enter your password.</span>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit" id="signin-submit">Sign in</button>
+          </form>
+
+          <p class="auth-switch">
+            New here? <a href="#create" id="go-create">Create an account</a>
+          </p>
+        </div>
+
+        <!-- Create account -->
+        <div id="view-create" class="hidden">
+          <h1>Create your account</h1>
+          <p>Members get the technical library, service history and a shared file space with our engineers.</p>
+
+          <div id="create-alert" class="alert alert-error" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+            <span id="create-alert-text"></span>
+          </div>
+
+          <form class="form" id="create-form" novalidate>
+            <div class="field" id="f-create-name">
+              <label for="create-name">Full name</label>
+              <input class="input" type="text" id="create-name" autocomplete="name" placeholder="Jane Whitfield" required>
+              <span class="field-error">Please enter your name.</span>
+            </div>
+            <div class="field" id="f-create-email">
+              <label for="create-email">Work email</label>
+              <input class="input" type="email" id="create-email" autocomplete="email" placeholder="you@company.com" required>
+              <span class="field-error">Please enter a valid email address.</span>
+            </div>
+            <div class="field" id="f-create-password">
+              <label for="create-password">Password</label>
+              <div class="input-group">
+                <input class="input" type="password" id="create-password" autocomplete="new-password" placeholder="At least 8 characters" required>
+                <button type="button" class="pw-toggle" data-target="create-password" aria-label="Show password"></button>
+              </div>
+              <span class="field-error">Use at least 8 characters.</span>
+            </div>
+            <div class="field" id="f-create-confirm">
+              <label for="create-confirm">Confirm password</label>
+              <input class="input" type="password" id="create-confirm" autocomplete="new-password" placeholder="Repeat your password" required>
+              <span class="field-error">Passwords do not match.</span>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit" id="create-submit">Create account</button>
+            <p class="small">
+              By creating an account you agree to our terms of service and privacy policy.
+            </p>
+          </form>
+
+          <p class="auth-switch">
+            Already have an account? <a href="#signin" id="go-signin">Sign in</a>
+          </p>
+        </div>
+
+        <!-- Email verification step (cloud mode only) -->
+        <div id="view-verify" class="hidden">
+          <h1>Check your email</h1>
+          <p id="verify-copy">We sent a six-digit code to your email address. Enter it below to finish creating your account.</p>
+
+          <div id="verify-alert" class="alert alert-error" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+            <span id="verify-alert-text"></span>
+          </div>
+
+          <form class="form" id="verify-form" novalidate>
+            <div class="field" id="f-verify-code">
+              <label for="verify-code">Verification code</label>
+              <input class="input" type="text" id="verify-code" inputmode="numeric" autocomplete="one-time-code" placeholder="123456" maxlength="8" required>
+              <span class="field-error">Please enter the code from your email.</span>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit" id="verify-submit">Verify and continue</button>
+          </form>
+          <p class="auth-switch"><a href="#signin" id="verify-back">Back to sign in</a></p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===================== ASIDE ===================== -->
+    <div class="auth-aside">
+      <div>
+        <h2>Everything about your system, in one place.</h2>
+        <ul>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Manuals, datasheets and compliance documents for your installed equipment.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>A shared file space for drawings, photos and commissioning records.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>The history of every inquiry you have raised with our engineering team.</span>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <blockquote>
+          “The member portal ended the ‘can you resend the as-built drawings?’ email. Everything is
+          just there, at the version that matches the machine.”
+        </blockquote>
+        <p class="small mt-16" style="color:rgba(255,255,255,.55)">Priya Tandon · VP, Engineering Delivery</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/config.js"></script>
+<script src="assets/workbuddy-cloud-sdk.js"></script>
+<script src="js/backend.js"></script>
+<script src="js/site.js"></script>
+<script>
+(function () {
+  'use strict';
+  const NW = window.NW;
+  const limits = window.APP_LIMITS;
+
+  const views = {
+    signin: document.getElementById('view-signin'),
+    create: document.getElementById('view-create'),
+    verify: document.getElementById('view-verify'),
+  };
+
+  let pendingSignup = null;
+
+  function show(name) {
+    Object.keys(views).forEach((k) => views[k].classList.toggle('hidden', k !== name));
+    if (window.location.hash !== '#' + name) {
+      history.replaceState(null, '', '#' + name);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function routeFromHash() {
+    const h = (window.location.hash || '').replace('#', '');
+    if (h === 'create') show('create');
+    else show('signin');
+  }
+
+  function fieldError(id, on) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('has-error', Boolean(on));
+  }
+  function alertFor(which, msg) {
+    const box = document.getElementById(which + '-alert');
+    const text = document.getElementById(which + '-alert-text');
+    if (!box) return;
+    text.textContent = msg || '';
+    box.classList.toggle('is-visible', Boolean(msg));
+  }
+
+  /* Password visibility toggles */
+  document.querySelectorAll('.pw-toggle').forEach((btn) => {
+    btn.innerHTML = NW.icon('eye');
+    btn.addEventListener('click', () => {
+      const input = document.getElementById(btn.dataset.target);
+      const showing = input.type === 'text';
+      input.type = showing ? 'password' : 'text';
+      btn.innerHTML = showing ? NW.icon('eye') : NW.icon('eyeOff');
+      btn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+    });
+  });
+
+  /* Navigation between views */
+  document.getElementById('go-create').addEventListener('click', (e) => { e.preventDefault(); alertFor('signin', ''); show('create'); });
+  document.getElementById('go-signin').addEventListener('click', (e) => { e.preventDefault(); alertFor('create', ''); show('signin'); });
+  document.getElementById('verify-back').addEventListener('click', (e) => { e.preventDefault(); show('signin'); });
+  window.addEventListener('hashchange', routeFromHash);
+
+  /* Clear field errors as the user types */
+  document.querySelectorAll('input').forEach((input) => {
+    input.addEventListener('input', () => {
+      const field = input.closest('.field');
+      if (field) field.classList.remove('has-error');
+    });
+  });
+
+  const nextUrl = (() => {
+    const params = new URLSearchParams(window.location.search);
+    const next = params.get('next');
+    if (!next || /^https?:|^\/\//i.test(next)) return 'members.html';
+    return next.replace(/^\/+/, '') || 'members.html';
+  })();
+
+  function goNext() {
+    window.location.href = nextUrl;
+  }
+
+  /* ---------------- Sign in ---------------- */
+  document.getElementById('signin-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    alertFor('signin', '');
+
+    const email = document.getElementById('signin-email').value.trim();
+    const password = document.getElementById('signin-password').value;
+    let ok = true;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fieldError('f-signin-email', true); ok = false; }
+    if (!password) { fieldError('f-signin-password', true); ok = false; }
+    if (!ok) return;
+
+    const btn = document.getElementById('signin-submit');
+    btn.disabled = true;
+    btn.textContent = 'Signing in…';
+
+    const { data, error } = await NW.backend.auth.signIn({ email, password });
+
+    btn.disabled = false;
+    btn.textContent = 'Sign in';
+
+    if (error) {
+      alertFor('signin', error);
+      return;
+    }
+    NW.toast('Signed in.');
+    goNext();
+  });
+
+  /* ---------------- Create account ---------------- */
+  document.getElementById('create-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    alertFor('create', '');
+
+    const name = document.getElementById('create-name').value.trim();
+    const email = document.getElementById('create-email').value.trim();
+    const password = document.getElementById('create-password').value;
+    const confirm = document.getElementById('create-confirm').value;
+
+    let ok = true;
+    if (name.length < 2) { fieldError('f-create-name', true); ok = false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fieldError('f-create-email', true); ok = false; }
+    if (password.length < limits.minPasswordLength) { fieldError('f-create-password', true); ok = false; }
+    if (confirm !== password) { fieldError('f-create-confirm', true); ok = false; }
+    if (!ok) return;
+
+    const btn = document.getElementById('create-submit');
+    btn.disabled = true;
+    btn.textContent = 'Creating account…';
+
+    const result = await NW.backend.auth.signUp({ email, password, name });
+
+    btn.disabled = false;
+    btn.textContent = 'Create account';
+
+    if (result.error) {
+      alertFor('create', result.error);
+      return;
+    }
+
+    if (result.needsVerification) {
+      // Cloud mode: the account is created once the emailed code is verified.
+      pendingSignup = result.data;
+      document.getElementById('verify-copy').textContent =
+        'We sent a six-digit code to ' + email + '. Enter it below to finish creating your account.';
+      show('verify');
+      return;
+    }
+
+    NW.toast('Account created — welcome.', 'success');
+    goNext();
+  });
+
+  /* ---------------- Verify ---------------- */
+  document.getElementById('verify-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    alertFor('verify', '');
+    if (!pendingSignup) { show('create'); return; }
+
+    const token = document.getElementById('verify-code').value.trim();
+    if (!token) { fieldError('f-verify-code', true); return; }
+
+    const btn = document.getElementById('verify-submit');
+    btn.disabled = true;
+    btn.textContent = 'Verifying…';
+
+    const { error } = await NW.backend.auth.confirmSignUp({ ...pendingSignup, token });
+
+    btn.disabled = false;
+    btn.textContent = 'Verify and continue';
+
+    if (error) {
+      alertFor('verify', error);
+      return;
+    }
+    pendingSignup = null;
+    NW.toast('Account verified — welcome.', 'success');
+    goNext();
+  });
+
+  /* ---------------- Boot ---------------- */
+  routeFromHash();
+  NW.getSession().then((session) => {
+    if (session) {
+      window.location.replace(nextUrl);
+    }
+  });
+})();
+</script>
+</body>
+</html>

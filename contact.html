@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Reverly Co.</title>
+<meta name="description" content="Talk to a Northwind Systems engineer about automation, controls integration or support. Response within two business days.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="contact">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+
+<main id="main">
+
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a><span aria-hidden="true">›</span><span>Contact</span>
+      </nav>
+      <span class="eyebrow">Contact</span>
+      <h1 class="display">Tell us what’s stopping the line.</h1>
+      <p class="lead">
+        Every inquiry is read by an engineer, not a lead-scoring system. Expect a written response
+        within two business days — and a phone call if the problem sounds urgent.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap contact-grid">
+
+      <!-- ===================== FORM ===================== -->
+      <div>
+        <h2 class="h3 mb-24">Send an inquiry</h2>
+
+        <div id="contact-alert" class="alert alert-error" role="alert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+          <span id="contact-alert-text"></span>
+        </div>
+
+        <div id="contact-success" class="alert alert-success" role="status">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <span>Thank you — your inquiry has been received. A reference has been saved to your account, and an engineer will respond within two business days.</span>
+        </div>
+
+        <form class="form mt-24" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="field" id="f-name">
+              <label for="name">Full name</label>
+              <input class="input" type="text" id="name" name="name" autocomplete="name" placeholder="Jane Whitfield" required>
+              <span class="field-error">Please enter your name.</span>
+            </div>
+            <div class="field" id="f-company">
+              <label for="company">Company</label>
+              <input class="input" type="text" id="company" name="company" autocomplete="organization" placeholder="Halden Precision" required>
+              <span class="field-error">Please enter your company.</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field" id="f-email">
+              <label for="email">Work email</label>
+              <input class="input" type="email" id="email" name="email" autocomplete="email" placeholder="jane@haldenprecision.com" required>
+              <span class="field-error">Please enter a valid email address.</span>
+            </div>
+            <div class="field" id="f-phone">
+              <label for="phone">Phone <span class="hint" style="font-weight:400">(optional)</span></label>
+              <input class="input" type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+1 503 555 0100">
+            </div>
+          </div>
+
+          <div class="field" id="f-topic">
+            <label for="topic">What is this about?</label>
+            <select class="select" id="topic" name="topic" required>
+              <option value="">Select a topic</option>
+              <option value="workcell">A new robotic workcell</option>
+              <option value="controls">Controls integration or retrofit</option>
+              <option value="data">Line data / Sentinel gateway</option>
+              <option value="support">Service and support</option>
+              <option value="careers">Careers</option>
+              <option value="other">Something else</option>
+            </select>
+            <span class="field-error">Please choose a topic.</span>
+          </div>
+
+          <div class="field" id="f-message">
+            <label for="message">Details</label>
+            <textarea class="textarea" id="message" name="message" placeholder="What does the line do today, what is the constraint, and what outcome are you after?" required></textarea>
+            <span class="field-error">Please add a few details (at least 20 characters).</span>
+          </div>
+
+          <div>
+            <button class="btn btn-primary" type="submit" id="contact-submit">Send inquiry</button>
+            <p class="small mt-16">We use your details only to respond to this inquiry. No marketing lists, no resale.</p>
+          </div>
+        </form>
+      </div>
+
+      <!-- ===================== ASIDE ===================== -->
+      <aside>
+        <div class="contact-aside">
+          <div>
+            <h3>General</h3>
+            <p><a href="mailto:marthsuba3212405@gmail.com">marthsuba3212405@gmail.com</a></p>
+          </div>
+          <div>
+            <h3>Sales &amp; projects</h3>
+            <p><a href="mailto:navalbeverlyjane@gmail.com">navalbeverlyjane@gmail.com</a></p>
+            <p class="small mt-8">+63 9261978402
+</p>
+          </div>
+          <div>
+            <h3>24/7 support line</h3>
+            <p><a href="tel:+15035550188">+1 (503) 555-0188</a></p>
+            <p class="small mt-8">For contracted support customers only. Please have your system ID ready.</p>
+          </div>
+          <div>
+            <h3>Head office</h3>
+            <p>6500 Tacloban, City<br>Burgos Street<br>Leyte</p>
+            <p class="small mt-8">Mon–Fri, 08:00–9-00</p>
+          </div>
+          
+
+        <div class="panel mt-24" id="careers">
+          <div class="panel-head">
+            <h2>Careers</h2>
+            <span class="tag">Hiring</span>
+          </div>
+          <div class="panel-body">
+            <p class="small">
+              We are currently hiring controls engineers, field service technicians and a project
+              manager for our Rotterdam office. Select “Careers” in the form and tell us what you
+              would like to work on.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/config.js"></script>
+<script src="assets/workbuddy-cloud-sdk.js"></script>
+<script src="js/backend.js"></script>
+<script src="js/site.js"></script>
+<script>
+(function () {
+  'use strict';
+  const NW = window.NW;
+  const form = document.getElementById('contact-form');
+  const submit = document.getElementById('contact-submit');
+  const alertBox = document.getElementById('contact-alert');
+  const alertText = document.getElementById('contact-alert-text');
+  const success = document.getElementById('contact-success');
+
+  function fieldError(id, show) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('has-error', Boolean(show));
+  }
+  function showError(msg) {
+    alertText.textContent = msg;
+    alertBox.classList.add('is-visible');
+    alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function clearError() {
+    alertBox.classList.remove('is-visible');
+  }
+
+  ['name', 'company', 'email', 'topic', 'message'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', () => fieldError('f-' + id, false));
+    el.addEventListener('change', () => fieldError('f-' + id, false));
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearError();
+
+    const name = document.getElementById('name').value.trim();
+    const company = document.getElementById('company').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const topic = document.getElementById('topic').value;
+    const message = document.getElementById('message').value.trim();
+
+    let ok = true;
+    if (name.length < 2) { fieldError('f-name', true); ok = false; }
+    if (company.length < 2) { fieldError('f-company', true); ok = false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fieldError('f-email', true); ok = false; }
+    if (!topic) { fieldError('f-topic', true); ok = false; }
+    if (message.length < 20) { fieldError('f-message', true); ok = false; }
+    if (!ok) {
+      showError('Please check the highlighted fields and try again.');
+      return;
+    }
+
+    submit.disabled = true;
+    submit.textContent = 'Sending…';
+
+    // Owner identity is decided by the database (DEFAULT auth.uid()); never sent from here.
+    const { data, error } = await NW.backend.inquiries.create({
+      name, company, email, phone: phone || null, topic, message,
+    });
+
+    submit.disabled = false;
+    submit.textContent = 'Send inquiry';
+
+    if (error) {
+      showError(error);
+      return;
+    }
+
+    form.reset();
+    form.classList.add('hidden');
+    success.classList.add('is-visible');
+    NW.toast('Inquiry sent — thank you.', 'success');
+    if (data && data.id) {
+      console.info('[Northwind] inquiry reference', data.id);
+    }
+  });
+})();
+</script>
+</body>
+</html>
+<form id="inquiry-form">
+  <label for="from_name">Your Name</label>
+  <input type="text" id="from_name" name="from_name" required />
+
+  <label for="reply_to">Your Email</label>
+  <input type="email" id="reply_to" name="reply_to" required />
+
+  <label for="message">Inquiry Details</label>
+  <textarea id="message" name="message" required></textarea>
+
+  <button type="submit" id="submit-btn">Send Inquiry</button>
+  <p id="form-status" aria-live="polite"></p>
+</form>
